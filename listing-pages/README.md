@@ -51,9 +51,11 @@ Create `views/listings/index.ejs`.
 
 ## 2. Create the New page
 
+### Create the View
+
 Create `views/listings/new.ejs`. Use the same page structure.
 
-Build a form with class `form-card`, action `/listings`, method POST, and these inputs:
+Build a form with action `/listings`, method POST, and these inputs:
 
 | Label | Name and id | Type | Extra attributes |
 | --- | --- | --- | --- |
@@ -61,15 +63,17 @@ Build a form with class `form-card`, action `/listings`, method POST, and these 
 | City / Area | `city` | text | required |
 | Price (BHD) | `price` | number | min="0" step="0.001" required |
 | Size (m²) | `size` | number | min="1" step="1" required |
-| Image URL (optional) | `image` | text | optional |
+| Image URL (optional) | `image` | url | optional |
 
-We can use a number input for price and size. `step="0.001"` allows three decimal places for BHD. We chose whole square meters for size. An image may also be a local path, so we are using a text input.
+We can use a number input for price and size. `step="0.001"` allows three decimal places for BHD. We chose whole square meters for size.
 
 Add a label for each input and a Create Listing submit button.
 
-Our forms and buttons already have styles. Do not create a second set of CSS rules.
+### Render it with a Controller
 
-Create and export `showNewForm`; add its GET route. Put the Add Listing link in the navbar for now for everyone; we will move it inside the signed-in condition later.
+Create and export `showNewForm`; add its GET route. 
+
+Put the Add Listing link in the navbar for now for everyone; we will move it inside the signed-in condition later.
 
 <details>
 <summary><strong>💡 View solution</strong></summary>
