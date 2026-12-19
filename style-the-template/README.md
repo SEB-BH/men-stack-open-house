@@ -5,7 +5,26 @@
 
 **Learning objective:** By the end of this lesson, students will be able to style the existing authentication pages with a reusable design..
 
-## 2. Let's add the favicon
+
+## Prepare the static files
+
+We'll be adding a stylesheet and images to our application - let's create a public folder to hold them:
+
+```bash
+mkdir public
+touch public/style.css
+mkdir public/images
+```
+
+Save these provided files (Right click and save link as to download) - make sure you save or move them to `public/images/`:
+
+- [favicon.svg](./assets/favicon.svg)
+- [property-placeholder.svg](./assets/property-placeholder.svg)
+- [logo.svg](./assets/logo.svg) (We will paste this SVG into our navbar to use as a logo - because it's an SVG we will be able to change the color with CSS.)
+
+
+
+## Let's add the favicon
 
 Update `views/partials/head.ejs` with a link to our favicon which is saved in our images folder:
 
@@ -18,7 +37,7 @@ Every page already includes this partial. Now all pages use the same CSS, Google
 - The **favicon** is the small icon in a browser tab.
 - We use DM Sans from Google Fonts. If the font cannot load, the browser uses a sans-serif font.
 
-## 2. Connect the CSS and font
+## Connect the CSS and font
 
 Update `views/partials/head.ejs` with a link to our css file:
 
@@ -105,7 +124,7 @@ These are optional starting points. Change the values, not the names. Keep light
 | Coastal Navy | `#264653` | `#142c38` | `#f4a261` | `#b8dfd8` |
 | Garden Olive | `#3c573b` | `#233524` | `#e9c46a` | `#d8e7c7` |
 
-## 3. Create the navbar partial
+## Create the navbar partial
 
 Create `views/partials/nav.ejs`.
 
@@ -174,7 +193,7 @@ nav a {
 
 We use flexbox to keep the brand and navigation links aligned. `flex-wrap` lets them move to another line on small screens.
 
-## 4. Update our existing pages
+## Update our existing pages
 
 Replace the contents of the following four files. We are keeping the same auth routes and field names. We are only moving the navigation into a shared partial and making the page structure consistent.
 
@@ -264,7 +283,7 @@ Notice that:
 - The sign-out form is in the navbar, not the home page.
 - We only use a class when the element needs a particular style. For example, `.form-card` gives a large form a card appearance without changing small forms such as Sign Out.
 
-## 5. Style forms and buttons
+## Style forms and buttons
 
 Append to `public/style.css`.
 
@@ -336,7 +355,7 @@ We now have reusable styling for all of our forms. Using `button, .button` means
 
 Focus outlines help keyboard users see which element is selected. Hover styles help users see what they can click.
 
-## 6. Give errors a consistent appearance
+## Give errors a consistent appearance
 
 Create `views/error.ejs`:
 

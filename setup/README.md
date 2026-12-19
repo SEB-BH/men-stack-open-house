@@ -75,19 +75,3 @@ git add .
 git commit -m "Start Open House from auth template"
 ```
 
-## 4. Prepare the static files
-
-We'll be adding a stylesheet and images to our application - let's create a public folder to hold them:
-
-```bash
-mkdir public
-touch public/style.css
-mkdir public/images
-```
-
-Save these provided files (Right click and save link as to download) - make sure you save or move them to `public/images/`:
-
-- [favicon.svg](./assets/favicon.svg)
-- [property-placeholder.svg](./assets/property-placeholder.svg)
-- [logo.svg](./assets/logo.svg) (We will paste this SVG into our navbar to use as a logo - because it's an SVG we will be able to change the color with CSS.)
-
