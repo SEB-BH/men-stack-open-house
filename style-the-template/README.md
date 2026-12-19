@@ -100,7 +100,7 @@ img {
 
 ### Choose your theme
 
-These are optional starting points. Change the values, not the names. Keep light text on dark buttons and dark text on light surfaces.
+These are optional starting points. Change the values, not the names. Keep light text on dark buttons and dark text on light surfaces. Check out [coolors.co](https://coolors.co/palettes/trending) for more palette inspo.
 
 | Theme | Primary | Secondary | Accent | Success |
 | --- | --- | --- | --- | --- |
@@ -108,6 +108,7 @@ These are optional starting points. Change the values, not the names. Keep light
 | Terracotta | `#9b2226` | `#542521` | `#e9d8a6` | `#f0dfbe` |
 | Navy | `#264653` | `#142c38` | `#f4a261` | `#b8dfd8` |
 | Olive | `#3c573b` | `#233524` | `#e9c46a` | `#d8e7c7` |
+| Pastel | `#ffcad4` | `#f4acb7` | `#9d8189` | `#d8e2dc` |
 
 ## Create the navbar partial
 
