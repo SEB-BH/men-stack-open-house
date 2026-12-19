@@ -8,11 +8,9 @@
 
 This is the start of our CRUD practice activity. Complete each section in order. Try the tasks yourself before opening the solution. We will add relationships after the CRUD practice.
 
-## 1. Prepare the files
+## 1. Make the Listing Model
 
-Create `models/listing.js`, `controllers/listings.js`, and a `views/listings/` folder.
-
-## 2. Make the Listing Model
+Create `models/listing.js`
 
 When building your `Listing` model, use the `User` model as a guide.
 
@@ -77,7 +75,7 @@ module.exports = Listing</code></pre>
 
 </details>
 
-## 3. Prepare the controller
+## 2. Prepare the controller
 
 Create a `controllers/listings.js` file.
 
@@ -96,7 +94,8 @@ module.exports = {}</code></pre>
 
 </details>
 
-## 4. Keep this route chart nearby
+## 3. Keep this route chart nearby
+Create a `views/listings/` folder.  We'll add a file to it in the next section.
 
 | Page / action | Method | URL | Controller function |
 | --- | --- | --- | --- |
