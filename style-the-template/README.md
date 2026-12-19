@@ -312,7 +312,7 @@ return res.render('error.ejs', { message: 'Login failed. Please try again.' })
 
 The last message appears twice in the sign-in function. Replace both.
 
-We use `res.status()` to set an HTTP status code, then render the error page with the `message` it needs. An alert gives users a clear explanation instead of plain text.
+An alert gives users a clear explanation instead of plain text.
 
 <!-- Add the following after all routes in `server.js`, before the Server Listening section. Future routes must be above this code.
 
