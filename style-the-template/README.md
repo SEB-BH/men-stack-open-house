@@ -72,22 +72,11 @@ body {
     background: var(--background);
     color: var(--text);
     font-family: "DM Sans", sans-serif;
-    line-height: 1.5;
 }
 
 main {
-    width: 90%;
-    max-width: 1100px;
+    width: 90vw;
     margin: 2rem auto;
-}
-
-h1, h2, h3 {
-    line-height: 1.2;
-    margin: 0 0 1rem;
-}
-
-p {
-    margin: 0 0 1rem;
 }
 
 a {
@@ -99,11 +88,9 @@ a:hover {
 }
 
 img {
-    max-width: 100%;
+    max-width: 90vw;
 }
 ```
-
-**Why these rules?**
 
 - The palette is stored in one place. Change a variable once and every rule that uses it changes.
 - `--gradient` uses two color variables. We use `background` instead of a property that only accepts solid colors.
@@ -111,18 +98,16 @@ img {
 - `main` has a centered width and a maximum width so text stays readable.
 - Headings and paragraphs use consistent margins.
 
-The dark teal and gold palette is inspired by the provided colors. White and soft neutral colors make the content easier to read.
-
 ### Choose your theme
 
 These are optional starting points. Change the values, not the names. Keep light text on dark buttons and dark text on light surfaces.
 
 | Theme | Primary | Secondary | Accent | Success |
 | --- | --- | --- | --- | --- |
-| Open House – Teal & Gold | `#005f73` | `#001219` | `#ee9b00` | `#94d2bd` |
-| Desert Terracotta | `#9b2226` | `#542521` | `#e9d8a6` | `#f0dfbe` |
-| Coastal Navy | `#264653` | `#142c38` | `#f4a261` | `#b8dfd8` |
-| Garden Olive | `#3c573b` | `#233524` | `#e9c46a` | `#d8e7c7` |
+| Teal & Gold | `#005f73` | `#001219` | `#ee9b00` | `#94d2bd` |
+| Terracotta | `#9b2226` | `#542521` | `#e9d8a6` | `#f0dfbe` |
+| Navy | `#264653` | `#142c38` | `#f4a261` | `#b8dfd8` |
+| Olive | `#3c573b` | `#233524` | `#e9c46a` | `#d8e7c7` |
 
 ## Create the navbar partial
 
@@ -155,13 +140,12 @@ The session middleware already makes `user` available in our views. We use it to
 Append these rules to `public/style.css`.
 
 ```css
+
 nav {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 1rem;
-    padding: 1rem 5%;
+    padding: 1rem;
     background: var(--gradient);
     color: var(--surface);
 }
@@ -174,7 +158,6 @@ nav a {
 .brand, .nav-links {
     display: flex;
     align-items: center;
-    flex-wrap: wrap;
     gap: 1rem;
 }
 
@@ -191,11 +174,11 @@ nav a {
 }
 ```
 
-We use flexbox to keep the brand and navigation links aligned. `flex-wrap` lets them move to another line on small screens.
+We use flexbox to keep the brand and navigation links aligned. 
 
 ## Update our existing pages
 
-Replace the contents of the following four files. We are keeping the same auth routes and field names. We are only moving the navigation into a shared partial and making the page structure consistent.
+Add the nav partial to each of our existing pages.  Also wrap the content of each page in a `<main>` tag - here's home.ejs as an example:
 
 ### `views/home.ejs`
 
@@ -209,131 +192,51 @@ Replace the contents of the following four files. We are keeping the same auth r
         <% } else { %>
             <h1>Welcome to Open House!</h1>
         <% } %>
-        <p>Find your next home in Bahrain.</p>
+        <p>Find your next home.</p>
     </main>
 </body>
 </html>
 ```
 
-### `views/dashboard.ejs`
+- `views/dashboard.ejs`
+- `views/auth/sign-in.ejs`
+- `views/auth/sign-up.ejs`
 
-```html
-<%- include('./partials/head') %>
-<body>
-    <%- include('./partials/nav') %>
-    <main>
-        <h1><%= user.username %>'s Dashboard</h1>
-        <p>Only signed-in users can see this page.</p>
-    </main>
-</body>
-</html>
-```
-
-### `views/auth/sign-in.ejs`
-
-```html
-<%- include('../partials/head') %>
-<body>
-    <%- include('../partials/nav') %>
-    <main>
-        <h1>Sign In</h1>
-        <form class="form-card" action="/auth/signin" method="POST">
-            <label for="username">Username</label>
-            <input id="username" type="text" name="username" required>
-
-            <label for="password">Password</label>
-            <input id="password" type="password" name="password" required>
-
-            <button type="submit">Sign In</button>
-        </form>
-    </main>
-</body>
-</html>
-```
-
-### `views/auth/sign-up.ejs`
-
-```html
-<%- include('../partials/head') %>
-<body>
-    <%- include('../partials/nav') %>
-    <main>
-        <h1>Create an account</h1>
-        <form class="form-card" action="/auth/signup" method="POST">
-            <label for="username">Username</label>
-            <input id="username" type="text" name="username" required>
-
-            <label for="password">Password</label>
-            <input id="password" type="password" name="password" required>
-
-            <label for="confirmPassword">Confirm Password</label>
-            <input id="confirmPassword" type="password" name="confirmPassword" required>
-
-            <button type="submit">Sign Up</button>
-        </form>
-    </main>
-</body>
-</html>
-```
-
-Notice that:
-
-- Every page has `main` for the main content.
-- Every input has a label. Its `for` matches the input's `id`.
-- The sign-out form is in the navbar, not the home page.
-- We only use a class when the element needs a particular style. For example, `.form-card` gives a large form a card appearance without changing small forms such as Sign Out.
 
 ## Style forms and buttons
 
 Append to `public/style.css`.
 
 ```css
-button, input, textarea {
-    font: inherit;
-}
-
-.form-card {
-    width: 100%;
-    max-width: 480px;
+form {
     padding: 1.5rem;
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 0.75rem;
-}
-
-label {
-    display: block;
-    font-weight: 600;
-    margin-bottom: 0.5rem;
+    border-radius: 0.5rem;
 }
 
 input, textarea {
-    display: block;
     width: 100%;
     padding: 0.75rem;
     margin-bottom: 1rem;
     border: 1px solid var(--border);
     border-radius: 0.5rem;
-    background: var(--surface);
     color: var(--text);
 }
 
-button, .button {
-    display: inline-block;
+button {
     padding: 0.75rem 1rem;
     background: var(--primary);
     color: var(--surface);
     border: 1px solid var(--primary);
     border-radius: 0.5rem;
     font-weight: 600;
-    text-decoration: none;
     cursor: pointer;
 }
 
 button:hover, .button:hover {
     background: var(--secondary);
     color: var(--surface);
-    text-decoration: none;
 }
 
 button:focus, a:focus, input:focus, textarea:focus {
@@ -349,9 +252,14 @@ nav button {
     background: var(--surface);
     color: var(--primary);
 }
+
+nav form {
+    padding: 0;
+    background: transparent;
+}
 ```
 
-We now have reusable styling for all of our forms. Using `button, .button` means the same look can also be applied to links that act like buttons.
+We now have reusable styling for all of our forms.
 
 Focus outlines help keyboard users see which element is selected. Hover styles help users see what they can click.
 
