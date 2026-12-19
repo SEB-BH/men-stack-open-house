@@ -8,12 +8,17 @@
 
 ## 1. Create the Index page
 
+### Create the View
+
 Create `views/listings/index.ejs`.
 
 - Include `../partials/head` and `../partials/nav`. Don't forget your opening and closing `body` tags, and closing `html` tag at the bottom.
 - Add a `main` element with heading Property Listings and a temporary paragraph (it can say something like "Listings will go here").
+
+### Render it with a Controller
+
 - Add an `index` controller that renders the file.
-- Export the function and add its GET route in `server.js`. (Remember our [Route Chart](./listing-model/#3-keep-this-route-chart-nearby))
+- Export the function and add its GET route in `server.js`. (Remember our [Route Chart](../listing-model/#3-keep-this-route-chart-nearby))
 - Add a Listings link inside `.nav-links` in the navbar, above the user condition so that anyone can see it, whether they are signed in or out.
 
 <details>
