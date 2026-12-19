@@ -122,4 +122,6 @@ Put the Add Listing link in the navbar for now for everyone; we will move it ins
 
 </details>
 
-**Check:** Click Add Listing. Make sure the form displays, each label selects the correct input, and you can enter a price with decimals. Do not submit yet; we have not made the POST route.
+<br>
+
+**Check:** Click Add Listing. Make sure the form displays and you can enter a price with decimals. Do not submit yet; we have not made the POST route.
