@@ -234,7 +234,7 @@ button {
     cursor: pointer;
 }
 
-button:hover, .button:hover {
+button:hover{
     background: var(--secondary);
     color: var(--surface);
 }
@@ -297,24 +297,24 @@ In `controllers/auth.js`, replace the existing plain-text error responses with t
 - Instead of sending "Username already taken", use:
 
 ```javascript
-return res.status(400).render('error.ejs', { message: 'Username already taken.' })
+return res.render('error.ejs', { message: 'Username already taken.' })
 ```
 - Instead of sending "Password and Confirm Password must match", use:
 
 ```javascript
-return res.status(400).render('error.ejs', { message: 'Passwords must match.' })
+return res.render('error.ejs', { message: 'Passwords must match.' })
 ```
 - Instead of sending "Login failed. Please try again.", use:
 
 ```javascript
-return res.status(401).render('error.ejs', { message: 'Login failed. Please try again.' })
+return res.render('error.ejs', { message: 'Login failed. Please try again.' })
 ```
 
 The last message appears twice in the sign-in function. Replace both.
 
 We use `res.status()` to set an HTTP status code, then render the error page with the `message` it needs. An alert gives users a clear explanation instead of plain text.
 
-Add the following after all routes in `server.js`, before the Server Listening section. Future routes must be above this code.
+<!-- Add the following after all routes in `server.js`, before the Server Listening section. Future routes must be above this code.
 
 ```javascript
 // Keep this after all routes.
@@ -331,9 +331,9 @@ app.use((err, req, res, next) => {
 })
 ```
 
-This is a provided error-handling pattern. The first function runs when no route matched. The four-parameter function is Express error middleware: it runs if a route throws an error (Express 5 also passes rejected async route functions to it). We log the real error for developers, but show a friendly message to users. We will reuse this error page in the rest of the lesson.
+This is a provided error-handling pattern. The first function runs when no route matched. The four-parameter function is Express error middleware: it runs if a route throws an error (Express 5 also passes rejected async route functions to it). We log the real error for developers, but show a friendly message to users. We will reuse this error page in the rest of the lesson. -->
 
-## 7. Add a simple loading indicator
+<!-- ## 7. Add a simple loading indicator
 
 A spinner tells a user that a form was submitted and a response is on the way. This is not a progress bar or a timer.
 
@@ -395,9 +395,9 @@ Add this line inside the head partial, just before `</head>`:
 
 The JavaScript listens for the submit event on each form. It removes the hidden state from the loading message. The browser still sends the form normally. The next page starts with a hidden loader. The pageshow event also hides it if you return using Back.
 
-> Fast local requests may finish before you can see the spinner. To inspect its appearance, temporarily remove `hidden` from the paragraph, then put it back. Do not add an artificial wait to the server.
+> Fast local requests may finish before you can see the spinner. To inspect its appearance, temporarily remove `hidden` from the paragraph, then put it back. Do not add an artificial wait to the server. -->
 
-## 🎓 You Do: Test your theme
+## Test your theme
 
 - Choose a palette. Change `--primary`, `--secondary` and `--accent`.
 - Visit Home, Sign Up, Sign In, and Dashboard.
