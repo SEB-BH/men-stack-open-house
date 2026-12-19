@@ -79,7 +79,9 @@ module.exports = Listing</code></pre>
 
 ## 3. Prepare the controller
 
-Require your model in `controllers/listings.js`. Leave the controller empty apart from the import and an empty `module.exports` object. Import the controller in `server.js` near `authCtrl`.
+Create a `controllers/listings.js` file.
+
+Leave it empty for now.  Import the controller in `server.js` near `authCtrl`.
 
 <details>
 <summary><strong>💡 View solution</strong></summary>
@@ -98,7 +100,7 @@ module.exports = {}</code></pre>
 
 | Page / action | Method | URL | Controller function |
 | --- | --- | --- | --- |
-| List all | GET | `/listings` | `index` |
+| View all | GET | `/listings` | `index` |
 | New form | GET | `/listings/new` | `showNewForm` |
 | Create | POST | `/listings` | `create` |
 | Show one | GET | `/listings/:listingId` | `show` |
@@ -107,7 +109,3 @@ module.exports = {}</code></pre>
 | Delete | DELETE | `/listings/:listingId` | `deleteListing` |
 
 For each feature: **create the UI → add the controller and route → connect data → test**.
-
-Controller functions must be exported before the route can use them. Keep all new routes above the catch-all error middleware.
-
-**Check:** Your server should restart without errors. The listings collection may not appear in Compass until you create a document.
