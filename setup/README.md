@@ -88,5 +88,5 @@ Save these provided files in `public/images/` (open each link and save the SVG f
 
 - [favicon.svg](./assets/favicon.svg)
 - [property-placeholder.svg](./assets/property-placeholder.svg)
-- [house logo](./assets/logo.svg) (We will paste this SVG into our navbar to use as a logo - because it's an SVG we will be able to change the color with CSS.)
+- [logo.svg](./assets/logo.svg) (We will paste this SVG into our navbar to use as a logo - because it's an SVG we will be able to change the color with CSS.)
 
