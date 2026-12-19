@@ -8,33 +8,37 @@
 
 This is the start of our CRUD practice activity. Complete each section in order. Try the tasks yourself before opening the solution. We will add relationships after the CRUD practice.
 
-## 1. Plan the Listing model
+## 1. Prepare the files
 
-We need to store:
+Create `models/listing.js`, `controllers/listings.js`, and a `views/listings/` folder.
+
+## 2. Make the Listing Model
+
+When building your `Listing` model, use the `User` model as a guide.
+
+In the `Listing` model:
+- Require Mongoose.
+- Build the schema with the fields below.
+- Add timestamps.
+- Create and export `Listing`.
+
+Our database needs to store:
 
 | Field | Type | Rules |
 | --- | --- | --- |
 | `streetAddress` | String | required |
 | `city` | String | required |
-| `price` | Number | required, minimum 0 |
-| `size` | Number | required, minimum 1 (square meters) |
+| `price` | Number | required, min 0 |
+| `size` | Number | required, min 1 (square meters) |
 | `image` | String | optional, default `/images/property-placeholder.svg` |
 
-We have used String and Boolean before. A **Number** stores numeric values, so we can compare prices and calculate with them later.
+A **Number** type stores values as numbers so we can calculate with them later.
 
-HTML forms send values as strings, including number inputs. Mongoose casts valid numeric strings to Numbers when saving to a Number field. The `min` rule rejects smaller values. We also use number input rules in our HTML, but remember: browser validation is not enough on its own.
+HTML forms send values as strings, including number inputs. 
+
+Mongoose casts number strings to real Numbers when saving in the database. The `min` rule prevents numbers that are too small from being saved in the database (for example you should not be able to save a negative price). 
 
 The image is just a string URL for now. We are not uploading image files.
-
-## 2. Prepare the files
-
-Create `models/listing.js`, `controllers/listings.js`, and a `views/listings/` folder.
-
-In the model:
-- Require Mongoose.
-- Build the schema with the fields above.
-- Add timestamps as in the User model.
-- Create and export `Listing`.
 
 <details>
 <summary><strong>💡 View solution</strong></summary>
