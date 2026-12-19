@@ -5,22 +5,12 @@
 
 **Learning objective:** By the end of this lesson, students will be able to style the existing authentication pages with a reusable design..
 
+## 2. Let's add the favicon
 
-## 1. Connect the CSS and font
-
-Replace `views/partials/head.ejs` with:
+Update `views/partials/head.ejs` with a link to our favicon which is saved in our images folder:
 
 ```html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Open House</title>
-    <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/style.css">
-</head>
+<link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
 ```
 
 Every page already includes this partial. Now all pages use the same CSS, Google Font, and favicon.
@@ -28,11 +18,19 @@ Every page already includes this partial. Now all pages use the same CSS, Google
 - The **favicon** is the small icon in a browser tab.
 - We use DM Sans from Google Fonts. If the font cannot load, the browser uses a sans-serif font.
 
-## 2. Create a foundation
+## 2. Connect the CSS and font
+
+Update `views/partials/head.ejs` with a link to our css file:
+
+```html
+<link rel="stylesheet" href="/style.css">
+```
 
 Add the following to `public/style.css`.
 
 ```css
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
+
 html {
     --primary: #005f73;
     --secondary: #001219;

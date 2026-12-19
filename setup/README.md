@@ -77,14 +77,15 @@ git commit -m "Start Open House from auth template"
 
 ## 4. Prepare the static files
 
-From the project folder:
+We'll be adding a stylesheet and images to our application - let's create a public folder to hold them:
 
 ```bash
-mkdir -p public/images
+mkdir public
 touch public/style.css
+mkdir public/images
 ```
 
-Save these provided files in `public/images/` (open each link and save the SVG file):
+Save these provided files (Right click and save link as to download) - make sure you save or move them to `public/images/`:
 
 - [favicon.svg](./assets/favicon.svg)
 - [property-placeholder.svg](./assets/property-placeholder.svg)
