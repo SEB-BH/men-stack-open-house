@@ -3,7 +3,7 @@
   <span class="subhead">🎓 You Do: 3 – Create and Read All</span>
 </h1>
 
-**Learning objective:** By the end of this lesson, students will be able to save new listings and display all listings with CSS cards..
+**Learning objective:** By the end of this lesson, students will be able to save new listings and display all listings with CSS cards.
 
 
 ## 1. Save a listing

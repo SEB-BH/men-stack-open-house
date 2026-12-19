@@ -3,18 +3,18 @@
   <span class="subhead">🎓 You Do: 2 – Index and New Pages</span>
 </h1>
 
-**Learning objective:** By the end of this lesson, students will be able to build the index and new listing views, then connect their GET routes..
+**Learning objective:** By the end of this lesson, students will be able to build the index and new listing views, then connect their GET routes.
 
 
 ## 1. Create the Index page
 
 Create `views/listings/index.ejs`.
 
-- Include `../partials/head` and `../partials/nav`.
-- Add a `main` element with heading Property Listings and a temporary paragraph.
+- Include `../partials/head` and `../partials/nav`. Don't forget your opening and closing `body` tags, and closing `html` tag at the bottom.
+- Add a `main` element with heading Property Listings and a temporary paragraph (it can say something like "Listings will go here").
 - Add an `index` controller that renders the file.
-- Export the function and add its GET route.
-- Add a Listings link inside `.nav-links` in the navbar, above the user condition.
+- Export the function and add its GET route in `server.js`. (Remember our [Route Chart](./listing-model/#3-keep-this-route-chart-nearby))
+- Add a Listings link inside `.nav-links` in the navbar, above the user condition so that anyone can see it, whether they are signed in or out.
 
 <details>
 <summary><strong>💡 View solution</strong></summary>
@@ -45,6 +45,7 @@ Create `views/listings/index.ejs`.
 <pre><code class="language-html">&lt;a href="/listings"&gt;Listings&lt;/a&gt;</code></pre>
 
 </details>
+<br>
 
 **Check:** Click Listings. You should see the heading.
 
