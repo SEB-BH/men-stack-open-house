@@ -24,11 +24,11 @@ Our database needs to store:
 
 | Field | Type | Rules |
 | --- | --- | --- |
+| `price` | Number | required, min 0 |
 | `streetAddress` | String | required |
 | `city` | String | required |
-| `price` | Number | required, min 0 |
-| `size` | Number | required, min 1 (square meters) |
-| `image` | String | optional, default `/images/property-placeholder.svg` |
+| `size` | Number | required, min 1 |
+| `image` | String | optional, default `'/images/property-placeholder.svg'` |
 
 A **Number** type stores values as numbers so we can calculate with them later.
 
@@ -79,7 +79,9 @@ module.exports = Listing</code></pre>
 
 Create a `controllers/listings.js` file.
 
-Leave it empty for now.  Import the controller in `server.js` near `authCtrl`.
+- Imoprt the `Listing` model at the top of the file (see the auth controller for reference).
+- Add an export line with just an empty object for now at the bottom of the file.
+- Import the controller in `server.js` near `authCtrl`.  Call it `listingCtrl`.
 
 <details>
 <summary><strong>💡 View solution</strong></summary>
