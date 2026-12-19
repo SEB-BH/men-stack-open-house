@@ -10,14 +10,12 @@
 
 Open Git Bash (Windows) or Terminal (Mac). Go to your lectures folder.
 
-Clone the **current MEN auth template** shared by your instructor. The example URL below is from the current template's package.json. Use the instructor's repository URL if it differs.
+Clone YOUR **current MEN auth template** OR the one shared by your instructor. The example URL below is the instructor's repository. Use your own repository URL unless your MEN Auth Template is incomplete.
 
 ```bash
 git clone https://github.com/SEB-PT-10/men-auth-template.git open-house
 cd open-house
 ```
-
-Check your `server.js`. You should see `/auth/signup`, `/auth/signin`, `/auth/signout`, and `/dashboard`. You should have `views/partials/head.ejs` and `app.use(express.static('public'))`.
 
 > If your auth URLs have hyphens (for example, `/auth/sign-in`), you have an older version. Use the current template before continuing.
 
@@ -27,6 +25,11 @@ Remove the Git history of the template **only inside your new open-house folder*
 rm -rf .git
 git init
 git branch -M main
+```
+
+Install necessary dependencies (this creates the `node_modules` folder) and open the repo:
+
+```bash
 npm install
 code .
 ```
@@ -42,13 +45,7 @@ MONGODB_URI=
 SESSION_SECRET=
 ```
 
-Use a **new database** for this project. For local MongoDB, for example:
-
-```text
-MONGODB_URI=mongodb://127.0.0.1:27017/open-house
-```
-
-If you use Atlas, use your own connection string with the `open-house` database name instead.
+Use a **new database** for this project - `open-house` (edit your connection string to name your database). 
 
 Generate a session secret:
 
@@ -91,9 +88,5 @@ Save these provided files in `public/images/` (open each link and save the SVG f
 
 - [favicon.svg](./assets/favicon.svg)
 - [property-placeholder.svg](./assets/property-placeholder.svg)
+- [house logo](./assets/logo.svg) (We will paste this SVG into our navbar to use as a logo - because it's an SVG we will be able to change the color with CSS.)
 
-The original [house logo](./assets/logo.svg) is also provided. We will paste its SVG into our navbar so CSS can change its color.
-
-> Our auth template already uses `express.static('public')`. A file in `public/images/` is available at `/images/filename.svg` in the browser. Do not include `public` in the URL.
-
-🎓 **You Do:** Open [http://localhost:3000/images/favicon.svg](http://localhost:3000/images/favicon.svg) to confirm Express can serve your static files.
