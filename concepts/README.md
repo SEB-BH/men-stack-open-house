@@ -40,7 +40,3 @@ Read the [CSS Guidelines](../references/CSSGUIDELINES.md). Throughout this proje
 5. **Alignment:** let flexbox arrange the navbar, cards, and buttons.
 6. **Consistency:** reuse styles for inputs, buttons, borders, and images.
 7. **Feedback:** make links and buttons respond to hover and focus; show errors and loading messages.
-
-We do not need to use the more advanced examples in the guide. We will use familiar CSS from Unit 1.
-
-🎓 **You Do:** Choose your own color theme. You can use the palette we provide or choose one from the next section. Keep the same variable names so that the CSS works in everybody's project.
